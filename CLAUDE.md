@@ -28,10 +28,10 @@ repo. Bare `/name` on a workstation, or `/agent-userspace:name` when loaded with
 gate command, tracker project, CI and release model, so they behave correctly here
 without carrying a paragraph about EASEE.
 
-- `/fix <EASEE-n>` — one issue end to end: branch, implement, gates, PR, tracker.
-- `/auto <EASEE-1 EASEE-2 …>` — a given, ordered list, worked serially and autonomously.
-- `/sweep` — discovers its own queue and fans out to subagents in worktrees.
-- `/plan`, `/research` — think first, record the outcome on the issue.
+- `/rfix <EASEE-n>` — one issue end to end: branch, implement, gates, PR, tracker.
+- `/rauto <EASEE-1 EASEE-2 …>` — a given, ordered list, worked serially and autonomously.
+- `/rsweep` — discovers its own queue and fans out to subagents in worktrees.
+- `/rplan`, `/rresearch` — think first, record the outcome on the issue.
 
 Three skills load on their own when they apply, also from the bundle: `gate-failures`
 (a gate went red), `pr-hygiene` (opening or verifying a PR) and `agent-isolation`
