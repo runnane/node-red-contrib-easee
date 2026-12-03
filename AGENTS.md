@@ -94,36 +94,31 @@ output**, `dist/easee-client/`, not its source.
    and qs among them) silently never reached `pnpm audit`.
    `tests/unit/audit-tree-coverage.test.ts` refuses any `npm:` alias.
 4. **`pnpm.overrides` clears dev-only advisory chains that no in-range bump
-   reaches** (EASEE-25, EASEE-47, EASEE-49): `@types/node-red__util>jsonata` (`>=2.2.1`, `@types/node-red`'s
-   type-only dependency on an old, vulnerable `jsonata`) and `express>qs` (`>=6.16.0`,
-   pulled in by node-red's pinned `express`). Neither `jsonata` nor `qs` ships — both
-   sit under `devDependencies` only, `pnpm audit:prod` was and stays 0 — but they show
-   up in a full `pnpm audit` and on GitHub's Dependabot alerts, which is what this
-   exists to silence. (A full `pnpm audit` only sees them since EASEE-48 — see item 3;
-   before that, node-red's subtree reached Dependabot and npm's bulk advisory API but
-   not the local audit. If a full audit's `totalDependencies` ever falls well below
-   the lockfile's package count again, suspect the request, not the tree.) `@types/node-red__util>jsonata` needs only jsonata's type
-   declarations, so bumping it is typecheck-safe; confirmed by `tsc --noEmit` staying
-   green with the override in place. Delete the `jsonata` line once `@types/node-red`
-   moves its `@types/node-red__util` dependency to `jsonata>=2.2.1` on its own; delete
-   the `qs` line once node-red's `express` pin moves past `qs@6.16.0`.
-   A third, `multer` (`>=2.4.0`, EASEE-47), clears GHSA-3pph-fpjx-jg34:
-   `@node-red/editor-api` **and** `@node-red/nodes` both exact-pin `multer` 2.3.0 in
-   the node-red 4 and 5 lines, so Dependabot's own security update fails with "No
-   update possible". It is unscoped because a `parent>multer` key would need one entry
-   per pinning package. Only node-red pulls multer, so it is dev-only too. Delete it once
-   every node-red line this repo installs pins `multer>=2.4.0`. The same goes for
-   `axios` (`>=1.20.0`, nine GHSAs, four high) and `moment` (`>=2.31.0`,
-   GHSA-4p3w-j4w9-5jqw), both EASEE-49: `node-red-admin` exact-pins `axios` 1.19.0 and
-   `@node-red/util` exact-pins `moment` 2.30.1 in both lines. Delete each once node-red's
-   pin reaches the patched version. And `ws` (EASEE-58, GHSA-37g9-w4hg-h9qr, fixed in
-   7.5.14): `@node-red/editor-api` **and** `@node-red/nodes` both exact-pin `ws` 7.5.13 in
-   both lines, so it takes two **scoped** keys, `@node-red/editor-api>ws` and
-   `@node-red/nodes>ws`, each `>=7.5.14 <8`. Unlike `multer` it must not be unscoped:
+   reaches.** Today it holds one: `ws` (EASEE-58, GHSA-37g9-w4hg-h9qr, fixed in
+   7.5.14). `@node-red/editor-api` **and** `@node-red/nodes` both exact-pin `ws` 7.5.13 in
+   both node-red lines, so it takes two **scoped** keys, `@node-red/editor-api>ws` and
+   `@node-red/nodes>ws`, each `>=7.5.14 <8`. It must not be unscoped:
    `@microsoft/signalr` ships `ws` 7.x and `mqtt` (under `@node-red/nodes`) uses `ws` 8.x,
    and an unscoped key would drag one of them across a major. The `<8` keeps the scoped
-   pair inside 7.x. Delete each key once that package pins `ws>=7.5.14` in every node-red
-   line this repo installs; check `pnpm why -r ws` shows no 7.5.13 before and after.
+   pair inside 7.x. Only node-red pulls it in, so it is dev-only: `pnpm audit:prod` was
+   and stays 0, but a full `pnpm audit` and GitHub's Dependabot alerts see it, which is
+   what the override silences. Delete each key once that package pins `ws>=7.5.14` in
+   every node-red line this repo installs; check `pnpm why -r ws` shows no 7.5.13 before
+   and after.
+
+   A full `pnpm audit` only sees node-red's subtree since EASEE-48 (see item 3). If its
+   `totalDependencies` ever falls well below the lockfile's package count again, suspect
+   the request, not the tree.
+
+   **Earlier overrides were deleted once upstream caught up** (EASEE-54, EASEE-59), each
+   after checking that the lockfile still resolves the patched version and the full audit
+   gains no row: `@types/node-red__util>jsonata` (jsonata left the tree entirely when
+   `@types/node-red__util` reached 5.x), `multer` (2.5.0), `axios` (1.21.1) and `moment`
+   (2.31.0) (all pinned by node-red 4.1.18 / 5.0.10 itself), and `express>qs`. The `qs`
+   one guarded nothing: express 4.22.3 declares `qs: ~6.16.0`, which already excludes
+   anything under 6.16.0, and the override only lifted express's qs to 6.17.1, past its
+   own range. Do not re-add one speculatively; add it back only when an advisory row
+   appears that no in-range bump reaches.
 
    **GHSA-ch52-4w7c-c8xp in `http-cache-semantics` is withdrawn, not fixed.** EASEE-52
    accepted it as a dev-only high (via node-red's `got` → `cacheable-request`), with no
