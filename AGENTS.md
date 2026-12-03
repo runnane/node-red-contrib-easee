@@ -116,7 +116,14 @@ output**, `dist/easee-client/`, not its source.
    `axios` (`>=1.20.0`, nine GHSAs, four high) and `moment` (`>=2.31.0`,
    GHSA-4p3w-j4w9-5jqw), both EASEE-49: `node-red-admin` exact-pins `axios` 1.19.0 and
    `@node-red/util` exact-pins `moment` 2.30.1 in both lines. Delete each once node-red's
-   pin reaches the patched version.
+   pin reaches the patched version. And `ws` (EASEE-58, GHSA-37g9-w4hg-h9qr, fixed in
+   7.5.14): `@node-red/editor-api` **and** `@node-red/nodes` both exact-pin `ws` 7.5.13 in
+   both lines, so it takes two **scoped** keys, `@node-red/editor-api>ws` and
+   `@node-red/nodes>ws`, each `>=7.5.14 <8`. Unlike `multer` it must not be unscoped:
+   `@microsoft/signalr` ships `ws` 7.x and `mqtt` (under `@node-red/nodes`) uses `ws` 8.x,
+   and an unscoped key would drag one of them across a major. The `<8` keeps the scoped
+   pair inside 7.x. Delete each key once that package pins `ws>=7.5.14` in every node-red
+   line this repo installs; check `pnpm why -r ws` shows no 7.5.13 before and after.
 
    **GHSA-ch52-4w7c-c8xp in `http-cache-semantics` is withdrawn, not fixed.** EASEE-52
    accepted it as a dev-only high (via node-red's `got` → `cacheable-request`), with no

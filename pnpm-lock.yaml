@@ -10,6 +10,8 @@ overrides:
   multer: '>=2.4.0'
   axios: '>=1.20.0'
   moment: '>=2.31.0'
+  '@node-red/editor-api>ws': '>=7.5.14 <8'
+  '@node-red/nodes>ws': '>=7.5.14 <8'
 
 packageExtensionsChecksum: sha256-1Z9bWWtFrrYj/8XFaWabvSV6OGnAx5BjpXd2d/pRIIk=
 
@@ -2243,18 +2245,6 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.13:
-    resolution: {integrity: sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==}
-    engines: {node: '>=8.3.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: ^5.0.2
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@7.5.14:
     resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
@@ -2426,7 +2416,7 @@ snapshots:
       passport: 0.7.0
       passport-http-bearer: 1.0.1
       passport-oauth2-client-password: 0.1.2
-      ws: 7.5.13
+      ws: 7.5.14
     optionalDependencies:
       '@node-rs/bcrypt': 1.10.7
     transitivePeerDependencies:
@@ -2453,7 +2443,7 @@ snapshots:
       passport: 0.7.0
       passport-http-bearer: 1.0.1
       passport-oauth2-client-password: 0.1.2
-      ws: 7.5.13
+      ws: 7.5.14
     optionalDependencies:
       '@node-rs/bcrypt': 1.10.7
     transitivePeerDependencies:
@@ -2496,7 +2486,7 @@ snapshots:
       on-headers: 1.1.0
       raw-body: 3.0.0
       tough-cookie: 5.1.2
-      ws: 7.5.13
+      ws: 7.5.14
       xml2js: 0.6.2
     transitivePeerDependencies:
       - bufferutil
@@ -2533,7 +2523,7 @@ snapshots:
       on-headers: 1.1.0
       raw-body: 3.0.0
       tough-cookie: 5.1.2
-      ws: 7.5.13
+      ws: 7.5.14
       xml2js: 0.6.2
     transitivePeerDependencies:
       - bufferutil
@@ -4457,8 +4447,6 @@ snapshots:
       worker-timers-worker: 9.0.16
 
   wrappy@1.0.2: {}
-
-  ws@7.5.13: {}
 
   ws@7.5.14: {}
 
