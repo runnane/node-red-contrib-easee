@@ -60,7 +60,7 @@ Two Node versions matter, and they are different on purpose:
   `pnpm test:node-red-5`) — see toolchain item 3 below for the `tests/node-red-5`
   workspace package that installs it.
 
-## The toolchain, and the four things about it that are not obvious
+## The toolchain, and the five things about it that are not obvious
 
 pnpm, Biome, Vitest and TypeScript 7 (the native compiler, `tsgo`, shipped as the
 `typescript@7` package's `tsc`). There is a build step: **the package is its compiled
@@ -130,6 +130,13 @@ output**, `dist/easee-client/`, not its source.
      would hide the advisory from `pnpm audit:prod` too.
 
    If the advisory is ever reinstated, EASEE-52's reasoning applies again unchanged.
+
+5. **`vite` is an explicit devDependency on purpose** (EASEE-56). It is only a peer of
+   `vitest`, and pnpm auto-installs a peer without ever re-resolving it: `pnpm update -r
+   vite` exits 0 and leaves the lockfile byte-identical, so the lockfile sat on vite 8.3.0
+   with six advisories (dev-only; vite never ships). Declaring it directly is what lets
+   `pnpm update` and Dependabot keep it current. Keep it inside the 8.x range vitest's peer
+   contract accepts; do not replace it with a `pnpm.overrides` entry.
 
 ## Build / test / lint (run before finishing any change)
 
