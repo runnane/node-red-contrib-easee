@@ -220,7 +220,7 @@ which discards every other uncommitted change in that file.
 None known. The suite runs in a few seconds with no network, no fixed ports (the
 SignalR HTTP client tests bind an ephemeral one on 127.0.0.1), no database and no shared
 fixed filenames, so there is nothing for a concurrent run to adopt — which
-is also why `/auto --parallel N`'s gate split is unnecessary here: every gate is safe to
+is also why `/rsweep`'s parallel gate split is unnecessary here: every gate is safe to
 run concurrently from several worktrees. The one shared path is `dist/`, per worktree.
 
 If a run is red, it is a real failure. Capture the log before re-running anything.
