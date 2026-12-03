@@ -85,11 +85,6 @@
       }
     },
     "overrides": {
-      "@types/node-red__util>jsonata": ">=2.2.1",
-      "express>qs": ">=6.16.0",
-      "multer": ">=2.4.0",
-      "axios": ">=1.20.0",
-      "moment": ">=2.31.0",
       "@node-red/editor-api>ws": ">=7.5.14 <8",
       "@node-red/nodes>ws": ">=7.5.14 <8"
     }
